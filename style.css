@@ -1,0 +1,535 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 20px;
+    overflow: hidden;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 难度选择界面 */
+#difficulty-screen {
+    text-align: center;
+}
+
+.title {
+    color: #fff;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.difficulty-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.difficulty-btn {
+    padding: 30px 40px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.difficulty-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.difficulty-btn .icon {
+    font-size: 3rem;
+}
+
+.difficulty-btn .label {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.difficulty-btn .desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.difficulty-btn.rookie {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.difficulty-btn.beginner {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.difficulty-btn.hard {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+}
+
+.difficulty-btn.hell {
+    background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+}
+
+/* 游戏信息 */
+.game-info {
+    margin-top: 15px;
+    max-width: 500px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px 18px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.game-info h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.game-info p {
+    margin-bottom: 15px;
+}
+
+.game-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* 游戏界面 */
+#game-screen {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    margin-top: 5px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.difficulty-badge {
+    padding: 8px 20px;
+    border-radius: 20px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.difficulty-badge.rookie {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.difficulty-badge.beginner {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.difficulty-badge.hard {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+}
+
+.difficulty-badge.hell {
+    background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+}
+
+.timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    font-family: 'Courier New', monospace;
+}
+
+.hints-left {
+    font-size: 1rem;
+    color: #666;
+}
+
+#hints-count {
+    font-weight: bold;
+    color: #fff;
+}
+
+/* 数独网格 */
+.sudoku-container {
+    margin: 20px 0;
+}
+
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 50px);
+    grid-template-rows: repeat(9, 50px);
+    border: 3px solid #333;
+    background: #fff;
+}
+
+.cell {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+}
+
+.cell:hover {
+    background: #f0f0f0;
+}
+
+/* 3x3宫格粗边框 */
+.cell:nth-child(3n) {
+    border-right: 2px solid #333;
+}
+
+.cell:nth-child(9n) {
+    border-right: 1px solid #ccc;
+}
+
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 2px solid #333;
+}
+
+/* 已知数字样式 */
+.cell.given {
+    background: #f3f4f6;
+    color: #1f2937;
+    font-weight: bold;
+    cursor: default;
+}
+
+/* 用户填入数字样式 */
+.cell.user-input {
+    color: #3b82f6;
+}
+
+/* 错误数字样式 */
+.cell.error {
+    color: #fff;
+    background: #ef4444 !important;
+    animation: errorPulse 0.5s ease-in-out 3;
+}
+
+@keyframes errorPulse {
+    0%, 100% { background: #ef4444; }
+    50% { background: #dc2626; }
+}
+
+/* 高亮选中单元格 */
+.cell.selected {
+    background: #dbeafe !important;
+}
+
+/* 提示高亮 */
+.cell.hint {
+    background: #fef3c7 !important;
+    animation: hintGlow 1s ease-in-out;
+}
+
+@keyframes hintGlow {
+    0%, 100% { box-shadow: inset 0 0 0 0 rgba(251, 191, 36, 0); }
+    50% { box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.5); }
+}
+
+/* 候选数字样式 */
+.candidates {
+    position: absolute;
+    display: flex;
+    gap: 2px;
+    font-size: 0.55rem;
+    color: #6b7280;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1px 3px;
+    border-radius: 3px;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    justify-content: space-between;
+}
+
+.candidates span {
+    width: 12px;
+    text-align: center;
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.control-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.hint-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    color: #fff;
+}
+
+.hint-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+}
+
+.hint-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #fff;
+}
+
+.restart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+.new-game-btn {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    color: #fff;
+}
+
+.new-game-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+}
+
+/* 右键菜单 */
+.context-menu {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    padding: 8px;
+    display: none;
+    z-index: 1000;
+    border: 2px solid #e5e7eb;
+}
+
+.context-menu.show {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-width: 320px;
+}
+
+.menu-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    min-width: 40px;
+}
+
+.menu-item:hover {
+    background: rgba(219, 234, 254, 0.9);
+    color: #3b82f6;
+}
+
+.menu-item.clear {
+    color: #ef4444;
+    border-top: 1px solid rgba(229, 231, 235, 0.7);
+    margin-top: 5px;
+    padding-top: 10px;
+    flex-basis: 100%;
+    text-align: center;
+}
+
+.menu-item.clear:hover {
+    background: rgba(254, 226, 226, 0.9);
+    color: #dc2626;
+}
+
+/* 胜利弹窗 */
+.victory-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.victory-modal.show {
+    display: flex;
+}
+
+.victory-content {
+    background: #fff;
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    animation: victoryPop 0.5s ease;
+}
+
+@keyframes victoryPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.victory-content h2 {
+    font-size: 2rem;
+    color: #10b981;
+    margin-bottom: 20px;
+}
+
+.victory-content p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.victory-btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.victory-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* 礼炮动画 */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3000;
+    display: none;
+}
+
+.confetti-container.show {
+    display: block;
+}
+
+.confetti-text {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(0,0,0,0.5);
+    opacity: 0;
+    animation: textPop 0.5s ease forwards 0.8s;
+}
+
+@keyframes textPop {
+    0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    50% { transform: translateX(-50%) scale(1.2); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg) scale(0.5);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .difficulty-container {
+        flex-direction: column;
+    }
+    
+    .difficulty-btn {
+        padding: 20px 30px;
+    }
+    
+    .sudoku-grid {
+        grid-template-columns: repeat(9, 35px);
+        grid-template-rows: repeat(9, 35px);
+    }
+    
+    .cell {
+        width: 35px;
+        height: 35px;
+        font-size: 1.1rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+    }
+}
